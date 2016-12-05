@@ -28,3 +28,61 @@ RTCPeerConnection.signalingState : 로컬 연경의 신호 상태를 설명하�
 
 #### <h3>Event Handler</h3><br />
  - RTCPeerConnection.onaddstream : addstream 이벤트가 발생 될 때에 핸들러가 호출됩니다.MediaStream 원격 피어하여야 연결에 추가될 때에 이벤트가 송신됩니다.
+ - RTCPeerConnection.ondatachannel : datachannel이 이벤트가 발생 될때 핸들러가 호출됩니다. RTCDataChannel이 연결에 추가 될때 이벤트가 송신됩니다.
+ - RTCPeerConnection.onicecandidate : icecandidate 이벤트가 발생 될때 핸들러가 호출됩니다. RTCIceCandidate 객체가 스크립트에 추가 될 때 이벤트가 송신됩니다.
+ - RICPeerConnection.oniceconnectionstatechange : iceconnectionstatechange 이벤트가 발생 될 때 핸들러가 호출됩니다. iceConnectionState의 값이 변경 될 때 이벤트가 송신됩니다.
+ - RTCPeecConnection.onidentityresult : identityresult 이벤트가 발생 될 때 핸들러가 호출됩니다. getIdentityAssertion를 통해 결과가 생성 될 때의 이벤트가 송신됩니다.
+ - RTCPeerConnection.onidpassertionerror : idpassertionerror 이벤트가 발생 될 때의 핸들러가 호출됩니다. ID/PW 을 생성하는 동안 ID/PW의 오류를 발견하면 이벤트가 송신됩니다.
+ - RTCPeerConnection.onidpvalidation : idpvalidationneded 이벤트가 발생 될 때 핸들러가 호출됩니다. ID/PW의 유효성을 검사하는 동안 ID/PW의 오류를 발견하면 이벤트가 송신됩니다.
+ - RTCPeerConnection.onnegotiationneeded : regotiationneeded 이벤트가 발생 될 때 핸들러가 호출됩니다. 이 이벤트는 미래의 어떤 시점에서 요구되는 협상을 알리기 위해 브라우저로 전송됩니다.
+ - RTCPeerConnection.onpperidentity : peeridentity 이벤트가 발생 될 때 핸들러가 호출됩니다. 피어 ID가 설정하고 연결이 확인되면 이벤트가 송신됩니다.
+ - RTCPeerConnection.onremovestream : signalingstatechange 이벤트가 발생 될 때의 핸들러가 호출됩니다. signalingstatechange의 값이 변경 될 때의 이벤트가 송신됩니다.
+ - RTCPeerConnection.onsignnalingstatechange : removestream 이벤트가 발생 될 때의 핸들러가 호출됩니다. MediaStream이 연결에서 제거 될 때의 이벤트가 송신됩니다.
+
+ ####<h3>API 사용방법</h3><br />
+
+ - RTCPeerConnection() : 새로운 RTCPeerConnection 오브젝트를 돌려줍니다.
+ - RTCPeerConnection.createOffer() : 원격 피어를 찾을 수 있는 요청을 생성합니다. 이 방법의 두가지 첫번째 매개 변수는 성공 및 오류의 콜백입니다. 선택사양인 세번째 매개 변수는 오디오 또는 비디오 스트림을 가능하게 하는 옵션입니다.
+ - RTCPeerConnection.createAnswer() : 요청/응답 과정에서 원격 피어에 의해 수신된 요청에 대한 응답을 작성합니다. 이 방법의 첫번째 매개 변수는 성공 및 오류의 콜백입니다. 응답이 생성 될 때까지 선택사양인 세번째 매개 변수는 옵션입니다.
+ - RTCPeerConnection.setLocalDescription() : 로컬 연결의 설명을 변경합니다. 설명은 연결의 속성을 정의합니다. 연결이 모두 이전 및 신규 설명을 지원할 수 있어야 합니다. 설명의 변화가 실패할 경우 설명의 변화가 콜백을 성공하면 세 개의 매개변수 RTCSessionDescription객체, 콜백을 합니다.
+ - RTCPeerConnection.setRemoteDescription() : 원격 연결의 설명을 변경합니다. 설명은 연결의 속성을 정의합니다. 연결이 모두 이전 및 신규 설명을 지원할 수 있어야 합니다. 설명의 변화가 실패 할 경우 설명의 변화가 콜백을 성공화면 방법은 세 개의 매개 변수 RTCSessionDescription객체 , 콜백을 합니다.
+ - RTCPeerConnection.updateIce() : 원격 후보를 ping 및 지역 후보자를 수집하는 ICE 에이전트 프로세스를 업데이트 합니다.
+ - RTCPeerConnection.addIceCandidate() : ICE 에이전트의 대한 원격 후보를 제공합니다.
+ - RTCPeerConnection.getConfiguration() : RTCConfiguration 오브젝트를 돌려줍니다. 그것은 RTCPeerConnection 개체의 구성을 나타냅니다.
+ - RTCPeerConnection.getLocalStream() : RTCPeerConnection.getLocalStreams() : 지역의 MediaStream 연결의 배열을 돌려줍니다.
+ - RTCPeerConnection.getRemoteStream() : 원격의 MediaStream 연결의 배열을 돌려줍니다.
+ - RTCPeerConnection.getStreamById() : 지정된 ID로 로컬 또는 원격의 MediaStream을 돌려줍니다.
+ - RTCPeerConnection.addStream() : MediaStream 비디오 또는 오디오의 로컬 소스로 추가합니다.
+ - RTCPeerConnection.removeStream() : 비디오 또는 오디오의 로컬 소스로의 MediaStream를 제거합니다.
+ - RTCPeerConnection.close() : 연결을 닫습니다.
+ - RTCPeerConnection.createDataChannel() : 새로운 RTCDateChannel를 작성합니다.
+ - RTCPeerConnection.createDTMFSender() : 특정 MediaStreamTrack에 관련된 새로운 RTCDTMFSender를 작성합니다. DTMF(다중 주파수) 연경을 통해 전화 신호를 보낼 수 있습니다.
+ - RTCPeerConnection.getState() : 연결에 관한 통계를 포함하는 새 RTCStatsReport를 작성합니다.
+ - RTCPeerConnection.setIdentityProvider() : ID/PW를 설정합니다. 이름, 통신에 사용되는 프로토콜 및 옵션 사용자 이름 세 개의 매개 변수를 사용합니다.
+ - RTCPeerConnection.getIdentityAssetion() : ID/PW를 수집합니다. 응용 프로그램에서 이 방법을 처리 할 것으로 예상되지 않는다.
+명시적으로 호출 할 수 있도록 단지의 필요성을 예상합니다.
+
+```html
+<html lang = "en"> 
+   <head> 
+      <meta charset = "utf-8" /> 
+   </head>
+	
+   <body> 
+	
+      <div> 
+         <input type = "text" id = "loginInput" /> 
+         <button id = "loginBtn">Login</button> 
+      </div> 
+	
+      <div> 
+         <input type = "text" id = "otherUsernameInput" />
+         <button id = "connectToOtherUsernameBtn">Establish connection</button> 
+      </div> 
+		
+      <script src = "client2.js"></script>
+		
+   </body>
+	
+</html>
+```
