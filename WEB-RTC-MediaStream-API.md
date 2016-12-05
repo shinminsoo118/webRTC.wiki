@@ -1,5 +1,5 @@
 
-#### WebRTC의 MediaStream API
+## WebRTC의 MediaStream API
 
  MediaStream api는 지역의 카메라와 마이크에서 미디어 스트림을 쉽게 접근 할 수 있도록 설계되었다.
  getUserMedia() 메소드는 로컬 입력 장치에 의해 엑세스하기 위해 주로 사용하는 방법이다.
