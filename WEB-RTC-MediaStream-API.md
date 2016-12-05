@@ -97,4 +97,62 @@ MediaStream.onactive : MediaStream 객체가 활성화 될 때 시작합니다. 
 	
 </html>
 ```
+우리는 몇 가지의 MediaStream API를 사용해 몇 가지 버튼을 추가했습니다. 그 다음 우리는 새로 만든 버튼에 대한 이벤트 처리기를 추가해야 합니다. client.js 생성
 
+```javascript
+
+var stream;
+  
+function hasUserMedia() { 
+   //check if the browser supports the WebRTC 
+   return !!(navigator.getUserMedia || navigator.webkitGetUserMedia || 
+      navigator.mozGetUserMedia); 
+} 
+ 
+if (hasUserMedia()) {
+   navigator.getUserMedia = navigator.getUserMedia || navigator.webkitGetUserMedia
+      || navigator.mozGetUserMedia; 
+		
+   //enabling video and audio channels 
+   navigator.getUserMedia({ video: true, audio: true }, function (s) { 
+      stream = s; 
+      var video = document.querySelector('video'); 
+		
+      //inserting our stream to the video tag     
+      video.src = window.URL.createObjectURL(stream); 
+   }, function (err) {}); 
+	
+} else { 
+   alert("WebRTC is not supported"); 
+}
+  
+btnGetAudioTracks.addEventListener("click", function(){ 
+   console.log("getAudioTracks"); 
+   console.log(stream.getAudioTracks()); 
+});
+  
+btnGetTrackById.addEventListener("click", function(){ 
+   console.log("getTrackById"); 
+   console.log(stream.getTrackById(stream.getAudioTracks()[0].id)); 
+});
+  
+btnGetTracks.addEventListener("click", function(){ 
+   console.log("getTracks()"); 
+   console.log(stream.getTracks()); 
+});
+ 
+btnGetVideoTracks.addEventListener("click", function(){ 
+   console.log("getVideoTracks()"); 
+   console.log(stream.getVideoTracks()); 
+});
+
+btnRemoveAudioTrack.addEventListener("click", function(){ 
+   console.log("removeAudioTrack()"); 
+   stream.removeTrack(stream.getAudioTracks()[0]); 
+});
+  
+btnRemoveVideoTrack.addEventListener("click", function(){ 
+   console.log("removeVideoTrack()"); 
+   stream.removeTrack(stream.getVideoTracks()[0]); 
+});
+```
