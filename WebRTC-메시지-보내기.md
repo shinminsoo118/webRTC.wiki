@@ -209,3 +209,4 @@ sendMsgBtn.addEventListener("click", function (event) {
    dataChannel.send(val); 
 });
 ```
+여기에서 우리는 우리의 연결을 위한 dataChannel을 생성하고 메시지 보내기 버튼에 대한 이벤트 처리기를 추가합니다. 이제 두 명의 사용자로 로그인 , 두 개의 탭이 페이지를 열고 연결을 설정하고 메시지를 보내려고 당신은 콘솔 출력을 볼 수 있습니다.
