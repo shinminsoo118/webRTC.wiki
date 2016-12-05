@@ -57,3 +57,15 @@ if (hasUserMedia()) {
    alert("WebRTC is not supported"); 
 }
 ```
+여기에서 우리는 WebRTC가 지원 여부 확인하는 hasUserMedia()함수를 만들 수 있습니다. 두 번째 매개 변수는 사용자의 장치에서 나오는 스트림을 받는 콜백이고 그 다음 우리는  getUserMedia기능에 엑세스 할 수 있습니다. 그 다음 우리는 매개 변수에 지정된 개체를 나타내는 URL을 생성 window.URL.createObjectURL를 사용하여 비디오 요소로 우리의 스트림을 연결합니다.
+
+
+####MediaStream API <br />
+ - MediaStream.active
+ - MediaStream.ended : 종료된 MediaStream id (객체에 대한 고유 식별자입니다.)
+ - MediaStream.label : 사용자 에이전트에 의해 할당 된 고유 식별자
+
+#### event Handler <br />
+MediaStream.onactive : MediaStream 객체가 활성화 될 때 시작합니다. MediaStream.onaddtrack,MediaStream.onended 스트리밍이 종료 될때 시작됩니다.
+ - MediaStream.addTrack : MediaStream에 인수로 주어진 트랙이 이미 추가 된 경우 아무 일도 발생하지 않습니다.
+ - MediaStream.clone : 새로운 ID와의 MediaStream 객체의 복제를 돌려줍니다.
