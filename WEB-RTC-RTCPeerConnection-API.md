@@ -17,3 +17,14 @@ RTCSessionDescription를 전송한다. 피 호출자는 다른 한편 같은 콜
 
 #### <h3>RTCPeerConnection API 속성 </h3><br />
 RTCPeerConnection.iceConnectionState : 연결의 상태를 설명하는 RTCIceConnectionState 열거를 돌려줍니다. iceconnectionstatechange이벤트 오면 값이 변경을 발생합니다.
+
+RTCPeerConnection.signalingState : 로컬 연경의 신호 상태를 설명하는 RTCSingnalingState 열거를 돌려줍니다. 이 상태는 SDP의 서비스를 설명합니다.
+ - stable : 초기상태, 진행중인 SDP 제안/응답 교환이 없습니다.
+ - have-local-offer : 연결의 로컬측이 로컬SDP서비스를 적용하고 있다.
+ - have-remote-offer : 연결의 원격측이 로컬SDP서비스를 적용하고 있다.
+ - have-local-pranswer : 원격SDP 제안이 SDP pranwser로컬로 적용했다.
+ - have-remote-pranswer : 로컬SDP 제안이 SDP pranswer원격인가
+ - closed : 연결이 닫힙니다.
+
+#### <h3>Event Handler</h3><br />
+ - RTCPeerConnection.onaddstream : addstream 이벤트가 발생 될 때에 핸들러가 호출됩니다.MediaStream 원격 피어하여야 연결에 추가될 때에 이벤트가 송신됩니다.
