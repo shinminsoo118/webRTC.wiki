@@ -69,3 +69,32 @@ if (hasUserMedia()) {
 MediaStream.onactive : MediaStream 객체가 활성화 될 때 시작합니다. MediaStream.onaddtrack,MediaStream.onended 스트리밍이 종료 될때 시작됩니다.
  - MediaStream.addTrack : MediaStream에 인수로 주어진 트랙이 이미 추가 된 경우 아무 일도 발생하지 않습니다.
  - MediaStream.clone : 새로운 ID와의 MediaStream 객체의 복제를 돌려줍니다.
+ - MediaStream.getTraces : MediaStream.getVideoTraces(),MediaStream.removeTrack는 MediaStream에서 인수로 주어진 트랙이 미지 제거 된 경우 아무 일도 발생하지 않는다.
+
+```html
+<!DOCTYPE html> 
+<html lang = "en">
+ 
+   <head> 
+      <meta charset = "utf-8" /> 
+   </head>
+	
+   <body> 
+      <video autoplay></video> 
+      <div><button id = "btnGetAudioTracks">getAudioTracks()
+         </button></div> 
+      <div><button id = "btnGetTrackById">getTrackById()
+         </button></div> 
+      <div><button id = "btnGetTracks">getTracks()</button></div> 
+      <div><button id = "btnGetVideoTracks">getVideoTracks()
+         </button></div> 
+      <div><button id = "btnRemoveAudioTrack">removeTrack() - audio
+         </button></div> 
+      <div><button id = "btnRemoveVideoTrack">removeTrack() - video
+         </button></div> 
+      <script src = "client.js"></script> 
+   </body> 
+	
+</html>
+```
+
