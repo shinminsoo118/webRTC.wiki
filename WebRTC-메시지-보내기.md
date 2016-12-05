@@ -1,6 +1,33 @@
 
 ## WebRTC 메시지 보내기 <br />
 
+```html
+<html lang = "en"> 
+   <head> 
+      <meta charset = "utf-8" /> 
+   </head>
+	
+   <body> 
+      <div> 
+         <input type = "text" id = "loginInput" /> 
+         <button id = "loginBtn">Login</button> 
+      </div> 
+		
+      <div> 
+         <input type = "text" id = "otherUsernameInput" /> 
+         <button id = "connectToOtherUsernameBtn">Establish connection</button> 
+      </div> 
+		
+      <div> 
+         <input type = "text" id = "msgInput" /> 
+         <button id = "sendMsgBtn">Send text message</button> 
+      </div> 
+		
+      <script src = "client.js"></script>
+   </body>
+	
+</html>
+```
 ```javascript
 var connection = new WebSocket('ws://localhost:9090'); 
 var name = "";
