@@ -182,3 +182,30 @@ function onCandidate(candidate) {
    myConnection.addIceCandidate(new RTCIceCandidate(candidate)); 
 }
 ```
+당신은 사용자가 연결을 설정버튼을 클릭하면 응용 프로그램이 다른 피어에 SDP제안을 하는 것을 볼 수 있습니다.우리는 또한 onAnswer핸들러를 설정합니다. 마지막으로 이제 우리의 dataChannel를 생성 openDataChannel()함수를 구현 할 수 있습니다.
+```javascript
+//creating data channel 
+function openDataChannel() { 
+
+   var dataChannelOptions = { 
+      reliable:true 
+   }; 
+	
+   dataChannel = myConnection.createDataChannel("myDataChannel", dataChannelOptions);
+	
+   dataChannel.onerror = function (error) { 
+      console.log("Error:", error); 
+   };
+	
+   dataChannel.onmessage = function (event) { 
+      console.log("Got message:", event.data); 
+   };  
+}
+  
+//when a user clicks the send message button 
+sendMsgBtn.addEventListener("click", function (event) { 
+   console.log("send message");
+   var val = msgInput.value; 
+   dataChannel.send(val); 
+});
+```
