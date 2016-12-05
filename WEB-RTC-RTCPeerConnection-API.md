@@ -62,6 +62,10 @@ RTCPeerConnection.signalingState : 로컬 연경의 신호 상태를 설명하�
  - RTCPeerConnection.getIdentityAssetion() : ID/PW를 수집합니다. 응용 프로그램에서 이 방법을 처리 할 것으로 예상되지 않는다.
 명시적으로 호출 할 수 있도록 단지의 필요성을 예상합니다.
 
+####<h3>연결을 설정</h3> <br />
+예제 응용 프로그램. 노드 서버를 통해 시그널링 서버를 실행합니다.
+페이지에 두 개의 텍스트 입력,로그인을 위한 하나의 우리가 연결하려는 사용자 이름 하나가 될 것입니다. 
+
 ```html
 <html lang = "en"> 
    <head> 
@@ -181,4 +185,56 @@ function send(message) {
 	
    connection.send(JSON.stringify(message)); 
 };
+```
+
+```javascript
+//setup a peer connection with another user 
+connectToOtherUsernameBtn.addEventListener("click", function () { 
+ 
+   var otherUsername = otherUsernameInput.value; 
+   connectedUser = otherUsername;
+	
+   if (otherUsername.length > 0) { 
+      //make an offer 
+      myConnection.createOffer(function (offer) { 
+         console.log(); 
+         send({ 
+            type: "offer", 
+            offer: offer 
+         });
+			
+         myConnection.setLocalDescription(offer); 
+      }, function (error) { 
+         alert("An error has occurred."); 
+      }); 
+   } 
+}); 
+ 
+//when somebody wants to call us 
+function onOffer(offer, name) { 
+   connectedUser = name; 
+   myConnection.setRemoteDescription(new RTCSessionDescription(offer)); 
+	
+   myConnection.createAnswer(function (answer) { 
+      myConnection.setLocalDescription(answer); 
+		
+      send({ 
+         type: "answer", 
+         answer: answer 
+      }); 
+		
+   }, function (error) { 
+      alert("oops...error"); 
+   }); 
+}
+  
+//when another user answers to our offer 
+function onAnswer(answer) { 
+   myConnection.setRemoteDescription(new RTCSessionDescription(answer)); 
+} 
+ 
+//when we got ice candidate from another user 
+function onCandidate(candidate) { 
+   myConnection.addIceCandidate(new RTCIceCandidate(candidate)); 
+}
 ```
